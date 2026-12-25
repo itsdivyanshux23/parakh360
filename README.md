@@ -31,4 +31,4 @@ The page loads Tailwind CSS, html5-qrcode, Chart.js, and Google Fonts from publi
 
 ## Quality status
 
-No automated test suite or GitHub Actions workflow is currently configured.
+The repository includes a Node.js unit suite for HTML escaping (`node --test tests/escape-html.test.js`), run by GitHub Actions on relevant changes. The dashboard remains a browser-only prototype with mock data and no server-side authentication or persistence.
