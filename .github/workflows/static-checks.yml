@@ -1,0 +1,32 @@
+name: Static prototype checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "escape-html.js"
+      - "tests/**"
+      - ".github/workflows/static-checks.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "escape-html.js"
+      - "tests/**"
+      - ".github/workflows/static-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run HTML escaping tests
+        run: node --test tests/escape-html.test.js
